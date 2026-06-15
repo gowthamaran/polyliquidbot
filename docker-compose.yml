@@ -1,0 +1,21 @@
+services:
+  polyliquidbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: polyliquidbot:latest
+    container_name: polyliquidbot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist local SQLite databases and snapshots across container recreations
+      - ./data:/app/data
+    ports:
+      # Expose the FastAPI health/status endpoints
+      - "8080:8080"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
